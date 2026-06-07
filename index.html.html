@@ -1,0 +1,943 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Hooda | Aspiring Human Resources Professional</title>
+    <meta name="description" content="Professional recruiter portfolio of Rahul Hooda, B.Tech CSE student at GNIOT and student leader aspiring to build a career in Human Resources.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- CORE STYLE DICTIONARY & VARIABLES --- */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-blue: #1e40af;
+            --accent-hover: #1d4ed8;
+            --accent-light: #e0f2fe;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-light: #1e3a8a;
+            --border-color: #334155;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 32px;
+            height: 3px;
+            background-color: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        /* --- INTERACTIVE ELEMENT UI --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #ffffff !important;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+            border-color: var(--text-secondary);
+        }
+
+        /* --- STICKY CORPORATE NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .navbar {
+            background-color: rgba(15, 23, 42, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4.5rem;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-blue);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SPLIT GRID SECTION --- */
+        .hero {
+            padding-top: 9rem;
+            padding-bottom: 6rem;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 2.85rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-meta {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-headline {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 580px;
+            border-left: 3px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-img-frame {
+            width: 320px;
+            height: 390px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .profile-img-frame:hover {
+            transform: scale(1.01);
+        }
+
+        /* --- ABOUT ME --- */
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 850px;
+            text-align: justify;
+        }
+
+        /* --- EDUCATION --- */
+        .edu-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .edu-main-info h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-branch {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .edu-institutions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .inst-primary {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .inst-secondary {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-meta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- LEADERSHIP TIMELINE --- */
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .timeline-card {
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 1.75rem;
+            position: relative;
+        }
+
+        .timeline-role {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .timeline-org {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-bullets {
+            margin-top: 0.5rem;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-bullets li::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- WHY HR MATRIX --- */
+        .why-hr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .why-hr-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 2.25rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .why-hr-card i {
+            color: var(--accent-blue);
+            margin-bottom: 1.25rem;
+        }
+
+        .why-hr-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .why-hr-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- WHAT I BRING GRID --- */
+        .bring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .bring-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            box-shadow: var(--card-shadow);
+        }
+
+        .bring-card i {
+            color: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        /* --- RESUME CARD --- */
+        .resume-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .resume-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .resume-card i {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .resume-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
+        }
+
+        /* --- RECRUITER CONTACT INTERFACE --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 4rem;
+        }
+
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .channel-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .channel-icon {
+            background-color: var(--accent-light);
+            color: var(--accent-blue);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .channel-data p:first-child {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .channel-data p:last-child {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .recruiter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-row label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-row input, .form-row textarea {
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-row input:focus, .form-row textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        /* --- CORPORATE FOOTER --- */
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-meta p:first-child {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* --- COMPREHENSIVE RESPONSIVENESS OVERRIDES --- */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+                text-align: center;
+            }
+
+            .hero-image-wrapper {
+                order: -1;
+            }
+
+            .hero-headline {
+                margin: 0 auto 2rem auto;
+                border-left: none;
+                border-top: 2px solid var(--border-color);
+                padding-left: 0;
+                padding-top: 1rem;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 4.5rem;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-primary);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                display: none;
+                box-shadow: var(--card-shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.15rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .profile-img-frame {
+                width: 100%;
+                max-width: 290px;
+                height: 350px;
+            }
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Rahul<span>Hooda</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#leadership" class="nav-link">Leadership</a></li>
+                <li><a href="#why-hr" class="nav-link">Why HR?</a></li>
+                <li><a href="#profile" class="nav-link">What I Bring</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div>
+                <h1 class="hero-title">Rahul Hooda</h1>
+                <p class="hero-subtitle">Aspiring Human Resources Professional</p>
+                <p class="hero-meta">B.Tech Computer Science Engineering Student • GNIOT | AKTU | Class of 2027</p>
+                <p class="hero-headline">
+                    Motivated student leader with experience in coordinating teams, participating in entrepreneurship initiatives, and engaging with student communities. Interested in building a career in Human Resources and contributing to people-focused organizational growth.
+                </p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary"><i data-lucide="mail"></i> Contact Me</a>
+                    <a href="#profile" class="btn btn-secondary">View Profile <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img class="profile-img-frame" src="job.png" id="portfolioPhoto" onerror="this.src='job.png.png'" alt="Rahul Hooda Profile Portrait">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                I am currently pursuing a Bachelor of Technology in Computer Science Engineering at Greater Noida Institute of Technology (GNIOT), affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU). Through my involvement in student leadership and entrepreneurship initiatives, I have gained experience working with teams, coordinating activities, and interacting with diverse groups of people. I am interested in Human Resources because it combines communication, collaboration, and people development—areas that align with my interests and strengths.
+            </p>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-card">
+                <div class="edu-main-info">
+                    <h3>Bachelor of Technology (B.Tech)</h3>
+                    <p class="edu-branch">Computer Science Engineering</p>
+                    <div class="edu-institutions">
+                        <p class="inst-primary">Greater Noida Institute of Technology (GNIOT)</p>
+                        <p class="inst-secondary">Dr. A.P.J. Abdul Kalam Technical University (AKTU)</p>
+                    </div>
+                    <span class="edu-meta-badge"><i data-lucide="calendar" size="14"></i> Expected Graduation: 2027</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership">
+        <div class="container">
+            <h2 class="section-title">Leadership Experience</h2>
+            <div class="timeline-container">
+                
+                <div class="timeline-card">
+                    <h3 class="timeline-role">President</h3>
+                    <p class="timeline-org">Unstop Igniters Club</p>
+                    <ul class="timeline-bullets">
+                        <li>Active involvement in student engagement activities across campus platforms.</li>
+                        <li>Supporting core club initiatives and structural growth frameworks.</li>
+                        <li>Coordinating with team members systematically to execute internal events.</li>
+                        <li>Encouraging broad student participation in institutional and external professional opportunities.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card">
+                    <h3 class="timeline-role">Team Leader</h3>
+                    <p class="timeline-org">National Entrepreneurship Challenge (NEC) | E-Cell IIT Bombay</p>
+                    <ul class="timeline-bullets">
+                        <li>Leading a focused student team under national timeline protocols.</li>
+                        <li>Coordinating complex team activities and structuring milestones.</li>
+                        <li>Managing clean, transparent, and direct communication workflows among all active members.</li>
+                        <li>Supporting strategic participation in core entrepreneurship-focused initiatives.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="why-hr">
+        <div class="container">
+            <h2 class="section-title">Why Human Resources?</h2>
+            <div class="why-hr-grid">
+                
+                <div class="why-hr-card">
+                    <i data-lucide="users" size="28"></i>
+                    <h3>Interest in Working with People</h3>
+                    <p>Fascinated by behavioral dynamics and highly motivated to interact with, understand, and guide individuals toward shared goals.</p>
+                </div>
+
+                <div class="why-hr-card">
+                    <i data-lucide="git-pull-request" size="28"></i>
+                    <h3>Teamwork & Collaboration</h3>
+                    <p>Believer in cross-functional collaboration. Grounded in the reality that organizational strength relies on cooperative human structures.</p>
+                </div>
+
+                <div class="why-hr-card">
+                    <i data-lucide="message-square" size="28"></i>
+                    <h3>Communication & Coordination</h3>
+                    <p>Possess hands-on experience handling communication pipelines and managing administrative coordination across student bodies.</p>
+                </div>
+
+                <div class="why-hr-card">
+                    <i data-lucide="trending-up" size="28"></i>
+                    <h3>Development & Growth</h3>
+                    <p>Driven to learn how corporate frameworks support employee lifecycle milestones and contribute directly to organizational wellness.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="profile">
+        <div class="container">
+            <h2 class="section-title">What I Bring</h2>
+            <div class="bring-grid">
+                <div class="bring-card"><i data-lucide="check-circle"></i> Leadership Experience</div>
+                <div class="bring-card"><i data-lucide="check-circle"></i> Team Coordination</div>
+                <div class="bring-card"><i data-lucide="check-circle"></i> Student Community Engagement</div>
+                <div class="bring-card"><i data-lucide="check-circle"></i> Willingness to Learn</div>
+                <div class="bring-card"><i data-lucide="check-circle"></i> Professional Mindset</div>
+                <div class="bring-card"><i data-lucide="check-circle"></i> Collaborative Approach</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <div class="container resume-container">
+            <div class="resume-card">
+                <i data-lucide="file-text" size="36"></i>
+                <h3>Curriculum Vitae</h3>
+                <p>Resume available instantly upon request. Recruiters can request my complete static dossier via the contact dashboard below.</p>
+                <a href="#contact" class="btn btn-secondary">Request Document</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                
+                <div class="contact-channels">
+                    <div class="channel-item">
+                        <div class="channel-icon"><i data-lucide="mail" size="18"></i></div>
+                        <div class="channel-data">
+                            <p>Email Address</p>
+                            <p><a href="mailto:rahulhooa@gmail.com">rahulhooa@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="channel-item">
+                        <div class="channel-icon"><i data-lucide="phone" size="18"></i></div>
+                        <div class="channel-data">
+                            <p>Phone Number</p>
+                            <p><a href="tel:+918901391013">+91 89013 91013</a></p>
+                        </div>
+                    </div>
+
+                    <div class="channel-item">
+                        <div class="channel-icon"><i data-lucide="linkedin" size="18"></i></div>
+                        <div class="channel-data">
+                            <p>LinkedIn Network</p>
+                            <p><a href="https://www.linkedin.com/in/rahulhooda-hr" target="_blank">linkedin.com/in/rahulhooda-hr</a></p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                        <a href="mailto:rahulhooa@gmail.com" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i data-lucide="external-link" size="14"></i> Email Directly</a>
+                        <a href="tel:+918901391013" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i data-lucide="phone-call" size="14"></i> Call Direct</a>
+                    </div>
+                </div>
+
+                <div>
+                    <form class="recruiter-form" id="portfolioForm">
+                        <div class="form-row">
+                            <label for="form_name">Corporate Name / Title</label>
+                            <input type="text" id="form_name" required placeholder="Name or Organization">
+                        </div>
+                        <div class="form-row">
+                            <label for="form_email">Corporate Email</label>
+                            <input type="email" id="form_email" required placeholder="corporate@organization.com">
+                        </div>
+                        <div class="form-row">
+                            <label for="form_msg">Message / Requirements Portfolio Query</label>
+                            <textarea id="form_msg" rows="4" required placeholder="Hello Rahul, we reviewed your student leadership background and would love to discuss..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Professional Inquiry</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-meta">
+                <p>Rahul Hooda</p>
+                <p>Aspiring Human Resources Professional | B.Tech CSE | GNIOT | AKTU | Class of 2027</p>
+            </div>
+            <p>&copy; 2026. Truthful Framework Architecture.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mount Vector Assets
+        lucide.createIcons();
+
+        // Light/Dark System Theme Toggle Context
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        });
+
+        // Responsive Hamburger Mobile View Component Navigation Control
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Auto Close Menu Drawer upon Trigger Interaction
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Dynamic Active Section Navigation Highlighter Component on Window Scrolling
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let activeId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 220)) {
+                    activeId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(activeId)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Contact Messaging Validation Component Controller
+        document.getElementById('portfolioForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! This form serves as an authentic layout placeholder. To configure a dynamic backend setup, you can pair this with services like Formspree, FormSubmit, or Web3Forms.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
